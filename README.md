@@ -139,6 +139,17 @@ The scenario is automatically injected into all output paths as a subfolder:
 
 Input paths (`nc_file`, `res_names.xlsx`, `source_db`) are never modified. If `scenario` is set to `null` or omitted, paths behave as written in the config.
 
+### Detailed Cascade vs Aggregated Hydro
+
+Nexus-e can represent Swiss hydropower in two ways. The `gens` sheet marks each unit with `HydroDetailCH` (used in the detailed cascade representation) and `HydroAggCH` (used in the aggregated one). A unit can carry both flags.
+
+- **Detailed cascade:** reservoirs and the plants between them are modelled as cascades. Units are linked to the reservoirs they draw from and release into (`idRes_up`, `idRes_low`), and each reservoir needs an inflow time series: the `hydrores` tab produced by this pipeline (Steps 1, 2 and 4).
+- **Aggregated:** hydropower without the cascade structure.
+
+Step 3 extracts the Swiss Dam and Pump-Open units of both representations, plus the RoR units flagged `HydroDetailCH = 1` and `HydroAggCH = 0`.
+
+When running the detailed cascade, prepare the run-of-river profiles with [hydro-ror-preprocessing](https://github.com/elen4e/hydro-ror-preprocessing) in its detailed cascade mode (the default). The run-of-river plants inside the cascades are then not also given standalone RoR profiles.
+
 ### Step 1: Extract Inflows
 
 Reads the NetCDF file, extracts hourly inflow data for each source year, remaps timestamps to target scenario years, removes leap days, converts units from m³/s to m³/h, and saves per-year Excel files.
