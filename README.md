@@ -15,7 +15,7 @@ This repository provides a four-step pipeline to:
 
 Swiss hydropower storage plants (reservoirs) require inflow profiles as input to energy system optimization models. These inflow profiles are derived from hydrological simulations driven by climate model outputs (e.g., regional climate models under RCP scenarios). This pipeline bridges the gap between raw hydrological model output (NetCDF) and the tabular format required by Nexus-e.
 
-For the companion run-of-river preprocessing pipeline, see [hydro-ror-preprocessing](https://github.com/elen4e/hydro-ror-preprocessing).
+For the companion run-of-river preprocessing pipeline, see [hydro-ror-preprocessing](https://github.com/Energy-Science-Center/hydro-ror-preprocessing).
 
 ## Installation
 
@@ -29,7 +29,7 @@ pip install pandas numpy xarray openpyxl netCDF4 matplotlib
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/elen4e/hydro-storage-preprocessing.git
+   git clone https://github.com/Energy-Science-Center/hydro-storage-preprocessing.git
    cd hydro-storage-preprocessing
    ```
 
@@ -148,7 +148,7 @@ Nexus-e can represent Swiss hydropower in two ways. The `gens` sheet marks each 
 
 Step 3 extracts the Swiss Dam and Pump-Open units of both representations, plus the RoR units flagged `HydroDetailCH = 1` and `HydroAggCH = 0`.
 
-When running the detailed cascade, prepare the run-of-river profiles with [hydro-ror-preprocessing](https://github.com/elen4e/hydro-ror-preprocessing) in its detailed cascade mode (the default). The run-of-river plants inside the cascades are then not also given standalone RoR profiles.
+When running the detailed cascade, prepare the run-of-river profiles with [hydro-ror-preprocessing](https://github.com/Energy-Science-Center/hydro-ror-preprocessing) in its detailed cascade mode (the default). The run-of-river plants inside the cascades are then not also given standalone RoR profiles.
 
 ### Step 1: Extract Inflows
 
@@ -343,7 +343,7 @@ Contact the repository maintainer for information on obtaining these datasets.
 
 ## Related Repositories
 
-- [hydro-ror-preprocessing](https://github.com/elen4e/hydro-ror-preprocessing) — Run-of-river hydropower data preprocessing (WASTA ↔ Nexus-e integration)
+- [hydro-ror-preprocessing](https://github.com/Energy-Science-Center/hydro-ror-preprocessing) — Run-of-river hydropower data preprocessing (WASTA ↔ Nexus-e integration)
 
 ## Citation
 
