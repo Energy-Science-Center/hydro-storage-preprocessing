@@ -1,0 +1,40 @@
+{
+    "_comment": "Copy this file to config.json and update for your setup. Paths are relative to this file (repo root).",
+    "scenario": "rcp26",
+    "extract": {
+        "nc_file": "data/ds_reservoir_inflows_<climate-model-chain>_<rcp>.nc",
+        "year_remapping": {
+            "<climate year for 2020>": 2020,
+            "<climate year for 2030>": 2030,
+            "<climate year for 2040>": 2040,
+            "<climate year for 2050>": 2050
+        },
+        "variable_name": "inflows_direct",
+        "output_dir": "reservoir_inflows_processed",
+        "create_plots": true,
+        "plot_frequency": "monthly"
+    },
+    "merge": {
+        "res_info_file": "data/res_names.xlsx",
+        "inflow_data_dir": "reservoir_inflows_processed",
+        "output_file": "data/hydrores.csv",
+        "reservoir_additions": {
+            "Orlegna": "LoebbiaAGB"
+        },
+        "reservoir_renames": {},
+        "expected_timeseries_length": 8760
+    },
+    "inject": {
+        "hydrores_data_file": "data/hydrores.csv",
+        "source_db": "data/Nexuse_DB-Input.xlsx",
+        "output_db": "data/Nexuse_DB-Input_WITHHYDRO.xlsx",
+        "tab_name": "hydrores"
+    },
+    "generators": {
+        "output_file": "data/gens.csv",
+        "profiles_output_file": "data/profiles.csv",
+        "gens_sheet": "gens",
+        "profiles_sheet": "profiles",
+        "corrections_file": null
+    }
+}

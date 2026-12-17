@@ -1,0 +1,54 @@
+# ===== User-specific configuration =====
+config.json
+
+# ===== Large data files =====
+# NetCDF reservoir inflow files
+*.nc
+
+# Nexus-e database files
+Nexuse_DB-Input*.xlsx
+
+# ===== Output files =====
+# Generated data and Nexus-e generator data (gens, profiles, corrections): never commit
+data/*/
+gens.csv
+profiles.csv
+hydrores.csv
+data/hydro_gens_*.csv
+*.zip
+.~lock.*#
+reservoir_inflows_processed/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# ===== Jupyter Notebooks =====
+.ipynb_checkpoints/
+*.ipynb
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Misc =====
+*.log
+*.tmp
+data/res_names_with_timeseries*.xlsx
+
+# Per-scenario configs hold climate-year mappings: never commit (example only)
+config_*.json
+!config_example.json
